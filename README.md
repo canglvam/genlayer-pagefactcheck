@@ -4,9 +4,9 @@
 
 PageFactCheck judges a claim against **2–3 independent web sources**. GenLayer validators fetch each source live, judge it separately, and a deterministic rule aggregates the per-source verdicts. The stored result keeps every per-source verdict and evidence sentence on-chain, so anyone can audit *why* a claim was called supported, refuted, or unclear.
 
-- Live app: _(GitHub Pages URL — added at publish time)_
+- Live app: https://canglvam.github.io/genlayer-pagefactcheck/
 - Contract: `contracts/page_fact_check_v3.py`, deployed at [`0x2fd8CabCE79c68a384433964F430D38D2724BF71`](https://explorer-studio.genlayer.com/address/0x2fd8CabCE79c68a384433964F430D38D2724BF71) (GenLayer Studio / Studionet, chain 61999)
-- Try it without a wallet: open the live app and look up `claim-1` (SUPPORTED, 2/2) or `claim-2` (UNCLEAR, 1/2) in the read-only panel
+- Try it without a wallet: open the live app and look up `claim-1` (SUPPORTED, 2/2) or `claim-2` (UNCLEAR, 1/2) in the read-only panel. `claim-3` (UNCLEAR, 1/2) was submitted and resolved through this live frontend on 2026-12-17: submit tx `0x7a8e36d4fecf322eddbd010d62ca08a169db9f0e83cdc77d4d46c52edc10069f`, resolve tx `0xebe615d83f4be4e7a91e7195a57f9ac8a47b5de6f7dba9bed298dea3c4e2a1f3`
 
 ## The trust problem
 
