@@ -1,0 +1,1 @@
+{"description":"PageFactCheck: multi-source fact-checking dApp on GenLayer (static frontend, no build step)","license":"MIT","name":"genlayer-pagefactcheck-app","private":true,"scripts":{"serve":"python3 -m http.server 4173","test":"node --test tests/*.test.mjs"},"type":"module","version":"1.0.0"}

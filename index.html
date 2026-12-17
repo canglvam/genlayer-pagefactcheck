@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PageFactCheck — multi-source fact-checking on GenLayer</title>
+  <meta name="description" content="PageFactCheck judges a claim against 2–3 independent web sources with GenLayer validator consensus and a deterministic aggregation rule." />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "genlayer-js": "https://esm.sh/genlayer-js@2.2.1",
+        "genlayer-js/chains": "https://esm.sh/genlayer-js@2.2.1/chains",
+        "genlayer-js/types": "https://esm.sh/genlayer-js@2.2.1/types"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <img class="logo" src="assets/logo.svg" alt="PageFactCheck logo" width="56" height="56" />
+    <div>
+      <h1>PageFactCheck</h1>
+      <p class="tagline">Multi-source fact-checking with on-chain AI-validator consensus</p>
+    </div>
+  </header>
+
+  <main>
+    <div id="sdk-banner" class="banner banner-error" hidden></div>
+    <div id="config-banner" class="banner banner-warn" hidden></div>
+    <div id="resume-banner" class="banner banner-info" hidden>
+      A previous transaction is still being tracked.
+      <button id="resume-btn" type="button">Resume tracking</button>
+    </div>
+
+    <section class="card wallet-card" aria-label="Wallet">
+      <div>
+        <p id="wallet-status">Not connected</p>
+        <p id="network-status" class="muted">Network: checking…</p>
+        <p id="contract-line" class="muted">Contract: …</p>
+      </div>
+      <button id="wallet-btn" type="button" class="primary">Connect MetaMask</button>
+    </section>
+
+    <section class="card" aria-label="How it works">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Submit a claim</strong> with 2–3 independent https sources. The contract stores them on-chain.</li>
+        <li><strong>Resolve:</strong> GenLayer validators fetch each source live and judge it separately — verdict token under strict equivalence, evidence sentence under comparative equivalence.</li>
+        <li><strong>Aggregate deterministically:</strong> SUPPORTED needs at least 2 supporting sources and none refuting; REFUTED mirrors it; conflict or thin support resolves to UNCLEAR.</li>
+        <li><strong>Audit:</strong> the stored result keeps every per-source verdict and evidence sentence, so anyone can re-check the reasoning.</li>
+      </ol>
+      <p class="muted">Why this matters: a single AI answer or a single web page can be wrong, stale, or cherry-picked. PageFactCheck requires independent sources to agree before a claim is called supported — and records the disagreement when they don't.</p>
+    </section>
+
+    <section class="card" aria-label="New claim">
+      <h2>Check a claim</h2>
+      <div class="preset-row">
+        <span>Try a preset:</span>
+        <button type="button" data-preset="supported">Two sources agree</button>
+        <button type="button" data-preset="unclear">Thin / conflicting evidence</button>
+      </div>
+      <form id="claim-form" novalidate>
+        <label for="statement">Claim statement</label>
+        <textarea id="statement" rows="3" placeholder="e.g. GenLayer's Testnet Clarke is open to everyone" required></textarea>
+
+        <label for="source-1">Source 1 (https)</label>
+        <input id="source-1" type="url" inputmode="url" placeholder="https://example.com/page" required />
+        <label for="source-2">Source 2 (https, different from source 1)</label>
+        <input id="source-2" type="url" inputmode="url" placeholder="https://other.example.org/page" required />
+        <label for="source-3">Source 3 (optional)</label>
+        <input id="source-3" type="url" inputmode="url" placeholder="https://third.example.net/page" />
+
+        <ul id="form-errors" class="errors" hidden></ul>
+
+        <div class="actions">
+          <button id="submit-btn" type="submit" class="primary" disabled>1 · Submit claim</button>
+          <button id="resolve-btn" type="button" class="primary" disabled>2 · Resolve with validators</button>
+        </div>
+        <p id="claim-id-out" class="muted"></p>
+      </form>
+      <p id="status-line" class="status" aria-live="polite">Loading…</p>
+    </section>
+
+    <section class="card" aria-label="Transactions">
+      <h2>Transaction lifecycle</h2>
+      <ul id="tx-list" class="tx-list"></ul>
+      <p class="muted">Each write is tracked from submission through consensus decision to finalization. Transaction IDs are saved in your browser so tracking can resume after a reload — never resubmit a write whose ID already exists.</p>
+    </section>
+
+    <section id="result" class="card" aria-label="Result" hidden></section>
+
+    <section class="card" aria-label="Look up a claim">
+      <h2>Look up a stored claim</h2>
+      <p class="muted">Read-only — no wallet needed. Stewards can verify any claim ID directly against contract state.</p>
+      <div class="lookup-row">
+        <input id="lookup-input" type="text" placeholder="claim-1" aria-label="Claim ID" />
+        <button id="lookup-btn" type="button" disabled>Load claim</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Built on <a href="https://docs.genlayer.com/" target="_blank" rel="noopener">GenLayer</a> ·
+      Contract source in <code>contracts/page_fact_check_v3.py</code> ·
+      Test GEN only — Studio faucet is in the
+      <a href="https://studio.genlayer.com/" target="_blank" rel="noopener">GenLayer Studio</a> account selector.
+    </p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
